@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Build and test artifacts
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+.vite/
+*.log
+__pycache__/
+*.py[cod]
+
+# Local environment and machine files
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+.DS_Store
