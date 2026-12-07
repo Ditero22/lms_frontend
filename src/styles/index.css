@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Shared theme setup lives in src/styles/index.css. Feature and component
+   styles live in the Tailwind utilities applied in the owning component. */

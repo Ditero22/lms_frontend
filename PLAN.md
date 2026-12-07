@@ -2,7 +2,7 @@
 
 The Linux server hosts the student and administrator web application and the LMS backend on one HTTPS origin. Students can open that address in a browser on a computer or phone. Staff use the responsive administrator console there. The installable mobile app is a separate client of the same API.
 
-[Project instructions](AGENTS.md) · [Application workflow](docs/WORKFLOW.md) · [Technology stack](docs/TECH_STACK.md) · [API contract](docs/API.md)
+[Project instructions](AGENTS.md) · [Application workflow](docs/WORKFLOW.md) · [Technology stack](docs/TECH_STACK.md) · [File architecture](docs/ARCHITECTURE.md) · [API contract](docs/API.md)
 
 ## Build, hosting, and code boundaries
 
