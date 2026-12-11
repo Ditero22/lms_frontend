@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.310
+Store A assigns customer number twelve. The number is unique only inside this store.
+
+00:00:05.310 --> 00:00:12.410
+A second store independently assigns the same number. Matching names are insufficient to identify the same person.
+
+00:00:12.410 --> 00:00:18.420
+Pair each identifier with its source. The warehouse can keep both records and track where each came from.

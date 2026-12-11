@@ -7,9 +7,10 @@ import { fileURLToPath, URL } from 'node:url';
 // Development-only: fixture mode. The live backend is on the Linux server.
 // Proxied /api/v1 requests are relative; set env LMS_API_PROXY_TARGET to the
 // Linux HTTPS origin when integrating with a backend release.
-const apiProxyTarget = process.env.LMS_API_PROXY_TARGET;
+const apiProxyTarget = process.env.LMS_API_PROXY_TARGET ?? "http://127.0.0.1:8000";
 
 const config = {
+  worker: { format: 'es' },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -18,14 +19,9 @@ const config = {
   },
   server: {
     port: 5173,
-    proxy: apiProxyTarget
-      ? {
-          '/api/v1': {
-            target: apiProxyTarget,
-            changeOrigin: true,
-          },
-        }
-      : undefined,
+    proxy: {
+      '/api/v1': { target: apiProxyTarget, changeOrigin: true },
+    },
   },
   build: {
     outDir: 'dist',

@@ -2,3 +2,234 @@
 
 /* Shared theme setup lives in src/styles/index.css. Feature and component
    styles live in the Tailwind utilities applied in the owning component. */
+
+@utility field-focus {
+  outline: 2px solid color-mix(in srgb, var(--workspace-field-focus) 78%, transparent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--workspace-field-focus) 16%, transparent);
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}
+
+@layer base {
+  html { scrollbar-gutter: stable; }
+  :where(input, select, textarea):focus-visible { @apply field-focus; }
+  :where(a, button):focus-visible { outline: 2px solid color-mix(in srgb, var(--workspace-field-focus) 78%, transparent); outline-offset: 2px; }
+}
+
+@theme inline {
+  --color-canvas: var(--workspace-canvas);
+  --color-surface: var(--workspace-surface);
+  --color-ink: var(--workspace-ink);
+  --color-line: var(--workspace-line);
+}
+:root {
+  --workspace-canvas: #f5f4ee;
+  --workspace-surface: #fffef9;
+  --workspace-ink: #19372f;
+  --workspace-line: #d6ddd3;
+  --workspace-field-focus: #28765b;
+  --workspace-ambient-a: #b9e4c8;
+  --workspace-ambient-b: #c7c1f6;
+  --workspace-ambient-c: #f2caa9;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --workspace-canvas: #13201b;
+  --workspace-surface: #1d3028;
+  --workspace-ink: #f1f5eb;
+  --workspace-line: #45594e;
+  --workspace-field-focus: #75bc99;
+  --workspace-ambient-a: #236d58;
+  --workspace-ambient-b: #4b3c8b;
+  --workspace-ambient-c: #885d40;
+  --color-stone-50: #23342c; --color-stone-100: #293b32;
+  --color-stone-200: #405247; --color-stone-300: #53665a;
+  --color-stone-600: #b3c3b8; --color-stone-700: #d0ded3;
+  --color-stone-900: #dce7e1; --color-stone-950: #eef5f0;
+  --color-slate-50: #24352d; --color-slate-100: #283a31; --color-slate-200: #394e41;
+  --color-slate-300: #586d60; --color-slate-600: #b3c3b8; --color-slate-700: #cfdbd1;
+  --color-slate-900: #e2e9e4; --color-slate-950: #edf5ef;
+}
+html, body, #root { min-height: 100%; }
+body { background: var(--workspace-canvas); }
+
+/* The app's visual signature: low-contrast colour fields with a slow drift.
+   They sit behind the learning surface, never behind text, and remain static
+   whenever the user asks for reduced motion. */
+.ambient-backdrop { contain: paint; }
+.ambient-orb {
+  position: absolute;
+  width: clamp(18rem, 35vw, 34rem);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  filter: blur(48px);
+  opacity: .24;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+[data-theme="dark"] .ambient-orb {
+  mix-blend-mode: screen;
+  opacity: .2;
+}
+.ambient-orb-one {
+  left: -9rem;
+  top: -10rem;
+  background: radial-gradient(circle at 50% 50%, var(--workspace-ambient-a), transparent 68%);
+  animation: ambient-drift-one 24s ease-in-out infinite alternate;
+}
+.ambient-orb-two {
+  right: -13rem;
+  top: 18%;
+  background: radial-gradient(circle at 50% 50%, var(--workspace-ambient-b), transparent 66%);
+  animation: ambient-drift-two 31s ease-in-out infinite alternate;
+}
+.ambient-orb-three {
+  bottom: -15rem;
+  left: 28%;
+  background: radial-gradient(circle at 50% 50%, var(--workspace-ambient-c), transparent 68%);
+  animation: ambient-drift-three 28s ease-in-out infinite alternate;
+}
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  opacity: .24;
+  background-image: linear-gradient(color-mix(in srgb, var(--workspace-line) 28%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--workspace-line) 28%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 72%);
+}
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, color-mix(in srgb, var(--workspace-canvas) 32%, transparent) 100%);
+}
+.ambient-objects {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.ambient-object {
+  position: absolute;
+  display: block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ambient-ring {
+  left: 8%;
+  top: 22%;
+  width: clamp(4rem, 7vw, 7rem);
+  aspect-ratio: 1;
+  border: clamp(.65rem, 1.1vw, 1rem) solid color-mix(in srgb, var(--workspace-field-focus) 42%, transparent);
+  border-radius: 50%;
+  box-shadow: inset .5rem -.4rem .8rem color-mix(in srgb, var(--workspace-ambient-a) 48%, transparent), .8rem 1.1rem 2rem color-mix(in srgb, var(--workspace-ink) 10%, transparent);
+  opacity: .42;
+  transform: rotateX(63deg) rotateZ(-22deg);
+  animation: ambient-ring-float 17s ease-in-out infinite alternate;
+}
+.ambient-diamond {
+  right: 12%;
+  top: 34%;
+  width: clamp(3rem, 5vw, 5rem);
+  aspect-ratio: 1;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--workspace-ambient-b) 66%, transparent), color-mix(in srgb, var(--workspace-field-focus) 38%, transparent));
+  border: 1px solid color-mix(in srgb, white 38%, transparent);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  filter: drop-shadow(.7rem 1rem 1rem color-mix(in srgb, var(--workspace-ink) 12%, transparent));
+  opacity: .34;
+  animation: ambient-diamond-float 21s ease-in-out infinite alternate;
+}
+.ambient-cube {
+  right: 23%;
+  bottom: 17%;
+  width: clamp(2.5rem, 4vw, 4rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, white 40%, transparent);
+  border-radius: .8rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--workspace-ambient-c) 52%, transparent), color-mix(in srgb, var(--workspace-field-focus) 30%, transparent));
+  box-shadow: inset .45rem .35rem 1rem color-mix(in srgb, white 22%, transparent), .8rem 1rem 1.8rem color-mix(in srgb, var(--workspace-ink) 12%, transparent);
+  opacity: .3;
+  transform: rotateX(58deg) rotateY(-22deg) rotateZ(18deg);
+  animation: ambient-cube-float 19s ease-in-out infinite alternate;
+}
+.ambient-beam {
+  left: 42%;
+  top: -18%;
+  width: 18rem;
+  height: 72rem;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--workspace-field-focus) 8%, transparent), transparent);
+  filter: blur(1.4rem);
+  opacity: .36;
+  transform: rotate(28deg);
+  animation: ambient-beam-sweep 26s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .ambient-ring,
+[data-theme="dark"] .ambient-diamond,
+[data-theme="dark"] .ambient-cube,
+[data-theme="dark"] .ambient-beam { opacity: .48; }
+.surface-lift {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--workspace-ink) 8%, transparent), inset 0 1px color-mix(in srgb, white 35%, transparent);
+  backdrop-filter: blur(10px);
+}
+.surface-lift::before {
+  content: "";
+  position: absolute;
+  inset: -60% -25%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 38%, color-mix(in srgb, white 18%, transparent) 48%, transparent 58%);
+  opacity: .35;
+  transform: translateX(-65%) rotate(8deg);
+  animation: surface-gloss 15s ease-in-out infinite;
+}
+@keyframes ambient-drift-one { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(10vw, 8vh, 0) scale(1.12); } }
+@keyframes ambient-drift-two { 0% { transform: translate3d(0, 0, 0) scale(1.04); } 100% { transform: translate3d(-11vw, 7vh, 0) scale(.92); } }
+@keyframes ambient-drift-three { 0% { transform: translate3d(0, 0, 0) scale(.9); } 100% { transform: translate3d(9vw, -8vh, 0) scale(1.08); } }
+@keyframes ambient-ring-float { 0% { transform: translate3d(0, 0, 0) rotateX(63deg) rotateZ(-22deg); } 100% { transform: translate3d(2vw, -2vh, 0) rotateX(68deg) rotateZ(12deg); } }
+@keyframes ambient-diamond-float { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.94); } 100% { transform: translate3d(-2vw, 3vh, 0) rotate(42deg) scale(1.04); } }
+@keyframes ambient-cube-float { 0% { transform: translate3d(0, 0, 0) rotateX(58deg) rotateY(-22deg) rotateZ(18deg); } 100% { transform: translate3d(2vw, -2vh, 0) rotateX(72deg) rotateY(18deg) rotateZ(35deg); } }
+@keyframes ambient-beam-sweep { 0% { transform: translateX(-18vw) rotate(28deg); } 100% { transform: translateX(20vw) rotate(28deg); } }
+@keyframes surface-gloss { 0%, 55% { transform: translateX(-65%) rotate(8deg); } 78%, 100% { transform: translateX(65%) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .ambient-object, .surface-lift::before { animation: none; }
+}
+@media (max-width: 640px) {
+  .ambient-ring, .ambient-cube, .ambient-beam { display: none; }
+  .ambient-diamond { right: 8%; top: 21%; width: 2.8rem; }
+}
+@layer utilities {
+  /* Text links use weight and colour as their affordance; persistent underlines
+     made the dense learning surfaces look like raw documents. Keep the
+     keyboard focus ring and a hover-state change instead. */
+  :where(a, button).underline { text-decoration-line: none; }
+  :where(a, button)[class~="hover:underline"]:hover { text-decoration-line: none; }
+  [data-theme=dark] .bg-white { background-color: var(--workspace-surface); }
+  [data-theme=dark] .text-teal-800 { color: #9ddfc0; }
+  [data-theme=dark] .text-teal-700 { color: #8fd8b7; }
+  [data-theme=dark] .bg-teal-50 { background-color: #193f33; }
+  [data-theme=dark] .bg-teal-50 .text-teal-900 { color: #cfecd8; }
+}
+
+@theme {
+  --animate-skill-nudge: skill-nudge 4s ease-in-out infinite;
+  @keyframes skill-nudge {
+    0%, 72%, 100% { transform: translateX(0); }
+    84% { transform: translateX(3px); }
+  }
+}
+
+@theme {
+  --animate-material-float: material-float 9s ease-in-out infinite;
+  @keyframes material-float { 50% { translate: 0 -8px; } }
+}
+
+@theme {
+  --animate-edge-travel: edge-travel 8s linear infinite;
+  @keyframes edge-travel {
+    from { offset-distance: 0%; }
+    to { offset-distance: 100%; }
+  }
+}

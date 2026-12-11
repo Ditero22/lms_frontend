@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.790
+A learner sees an email label and a text box. Proximity alone does not link them for assistive technology.
+
+00:00:06.790 --> 00:00:12.995
+Give the input a unique identifier. Point the label at that identifier with its for attribute.
+
+00:00:12.995 --> 00:00:20.205
+Clicking the label should focus the email field. Verify its accessible name and that the visible label remains while typing.

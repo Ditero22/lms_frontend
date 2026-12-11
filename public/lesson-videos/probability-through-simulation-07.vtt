@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.470
+Five chips are in the bag. The first draw has a two in five chance of red.
+
+00:00:04.470 --> 00:00:08.295
+If red came out first, four chips remain. Only one is red.
+
+00:00:08.295 --> 00:00:15.595
+Multiply the first probability by the conditional second probability. One tenth of pairs are expected to be red twice.

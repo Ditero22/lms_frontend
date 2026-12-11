@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.875
+A test estimates a two percentage point lift. Sampling variation matters when making the decision.
+
+00:00:05.875 --> 00:00:13.855
+The confidence interval runs from minus one to plus five percentage points. Both small harm and benefit are compatible with these data.
+
+00:00:13.855 --> 00:00:20.325
+The range crosses the minimum useful gain. Report the estimate and uncertainty together before choosing a rollout.

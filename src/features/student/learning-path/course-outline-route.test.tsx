@@ -64,5 +64,5 @@ test('/ still renders the LMS shell', () => {
   renderAt('/');
 
   const main = screen.getByRole('main');
-  expect(within(main).getByRole('heading', { level: 1, name: 'LMS' })).toBeVisible();
+  expect(within(main).getByRole('heading', { level: 1, name: /AI EduDtro/ })).toBeVisible();
 });

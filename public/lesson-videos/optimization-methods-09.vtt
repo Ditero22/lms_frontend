@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.410
+Suppose the parameter represents a probability, so it must stay between zero and one.
+
+00:00:05.410 --> 00:00:11.175
+An unconstrained update proposes one point two. This value lies outside the allowed interval.
+
+00:00:11.175 --> 00:00:17.680
+Projection onto the interval clips the proposal to one. A proposal inside the interval would stay where it was.
